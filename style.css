@@ -1,0 +1,90 @@
+/* Game Starter Kit — styles */
+:root {
+  --bg: #0b0c10;
+  --panel: #1f2833;
+  --accent: #66fcf1;
+  --text: #c5c6c7;
+  --muted: #45a29e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.shell {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header { margin-bottom: 16px; text-align: center; }
+.header h1 { font-size: 1.75rem; letter-spacing: 0.05em; margin-bottom: 6px; }
+.tagline { color: #888; font-size: 0.95rem; }
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+canvas {
+  background: var(--panel);
+  border: 2px solid var(--muted);
+  border-radius: 8px;
+  box-shadow: 0 0 24px rgba(0,0,0,0.35);
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.controls { display: flex; gap: 10px; }
+
+button {
+  appearance: none;
+  border: 1px solid var(--muted);
+  background: var(--panel);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+button:hover { border-color: var(--accent); background: #243640; }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.hud {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.stat { display: flex; align-items: center; gap: 8px; }
+.stat .label { color: #666; font-size: 0.85rem; }
+
+.footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #222;
+  text-align: center;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .shell { padding: 16px; }
+  canvas { width: 100%; height: auto; }
+  .hud { font-size: 1rem; }
+}
